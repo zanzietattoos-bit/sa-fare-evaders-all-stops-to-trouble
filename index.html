@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<title>ALL STOPS TO TROUBLE — The Fare Evaders — Signal Archive</title>
+<link rel="stylesheet" href="shared/archive.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<nav class="sa-nav"><a href="https://zanzietattoos-bit.github.io/signal-archive/">&larr; Signal Archive</a><strong>ALL STOPS TO TROUBLE</strong></nav>
+<header class="hero">
+ <div class="hl">
+  <p class="svc"><span class="dot"></span>Fare Evaders &middot; album four &middot; unreleased</p>
+  <h1 class="title"><span>All stops</span><span class="b">to trouble</span></h1>
+  <p class="lede">Nine stops, no express. The fourth Fare Evaders album, produced and written by Rook Anvil.</p>
+  <ul class="chips"><li>9 tracks</li><li id="rt"></li><li>Unreleased</li><li class="warn">Machine-picked in part</li></ul>
+ </div>
+ <figure class="ticket"><img src="artwork/cover.jpg" alt="Promo artwork: a mustard-yellow background, a rusted industrial press feeding fingerprint paper beside a transit turnstile, titled ALL STOPS TO TROUBLE, The Fare Evaders, produced by Rook Anvil" width="1024" height="1024"><figcaption>Promo still v2 &middot; not a final cover</figcaption></figure>
+</header>
+<div class="wrap">
+ <main>
+  <section class="pattern" aria-labelledby="ph">
+   <div class="phd"><h2 id="ph">Stopping pattern</h2><span class="stat" id="stat">Press a stop to board</span></div>
+   <div class="nowbar"><span class="nn" id="nn">--</span><div><div class="nt" id="nt">Next service: stop 01</div><div class="nx" id="nx"></div></div></div>
+   <div id="player"></div>
+  </section>
+ </main>
+ <aside class="side">
+  <section class="card" aria-label="Release facts"><h3>Service details</h3>
+   <dl><dt>Album</dt><dd>All Stops to Trouble</dd><dt>Band</dt><dd>The Fare Evaders</dd><dt>Number</dt><dd>Four</dd><dt>Status</dt><dd>Unreleased</dd><dt>Tracks</dt><dd id="f1"></dd><dt>Runtime</dt><dd id="f2"></dd><dt>Format</dt><dd>MP3 320 kbps</dd></dl></section>
+  <section class="card nolyr"><h3>Lyrics</h3><p>None are held locally for this album, so none are shown. Nothing here was transcribed or invented.</p></section>
+ </aside>
+</div>
+<section class="band" aria-labelledby="sh"><div class="in"><h2 id="sh">How the takes were chosen</h2><p id="selintro"></p><ul id="sel" class="sel"></ul><p class="tiny">Nobody has listened to these edits. Every note on this page comes from measuring the audio, not from hearing it.</p></div></section>
+<section class="band alt" aria-labelledby="ch"><div class="in"><h2 id="ch">Credits</h2><div id="credits"></div></div></section>
+<script src="manifest.js"></script>
+<script src="shared/signal-player.js"></script>
+<script>
+(function(){
+ var M=window.ALBUM_MANIFEST, root=document.getElementById('player'), N=M.tracks.length, $=function(i){return document.getElementById(i)}, P=function(n){return('0'+n).slice(-2)};
+ SignalPlayer.mount(root,M);
+ $('rt').textContent=SignalPlayer.fmt(M.total_duration); $('f1').textContent=N+' (plus alternate takes)'; $('f2').textContent=SignalPlayer.fmt(M.total_duration);
+ $('selintro').textContent=M.selection_summary;
+ var sl=$('sel'); M.tracks.forEach(function(t){var li=document.createElement('li');var b=document.createElement('b');b.textContent=P(t.n)+' '+t.title;li.appendChild(b);
+  li.appendChild(document.createTextNode(' \u2014 '+t.selection+(t.flags&&t.flags.length?' Flag: '+t.flags.join(' '):'')));if(t.flags&&t.flags.length)li.className='fl';sl.appendChild(li);});
+ var c=M.credits, ch=$('credits');
+ [c.band+' \u2014 produced and written by Rook Anvil.',c.voice_and_music,c.artwork,c.lyrics,'Audio: '+M.audio_note].forEach(function(r,i){var p=document.createElement('p');p.textContent=r;if(i>=3)p.className='tiny';ch.appendChild(p);});
+ root.addEventListener('sp:track',function(e){
+  var t=e.detail.track, a=e.detail.alt>=0, nx=M.tracks[e.detail.index+1];
+  $('nn').textContent=P(t.n); $('nt').textContent=t.title+(a?' \u00b7 '+t.alternates[e.detail.alt].label:''); $('nx').textContent=nx?'Next stop: '+P(nx.n)+' '+nx.title:'Terminus. All change.'; $('stat').textContent='Now calling';
+ });
+})();
+</script>
+</body>
+</html>
